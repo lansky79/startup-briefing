@@ -1,0 +1,9 @@
+{
+  "defaultAgent": "kiro",
+  "defaultPermissions": "approve-all",
+  "nonInteractivePermissions": "deny",
+  "authPolicy": "skip",
+  "ttl": 300,
+  "timeout": null,
+  "format": "text"
+}

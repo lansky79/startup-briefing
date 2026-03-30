@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "memory": {
+      "command": "/root/.nvm/versions/node/v20.20.1/bin/node",
+      "args": [
+        "/root/.nvm/versions/node/v20.20.1/lib/node_modules/@modelcontextprotocol/server-memory/dist/index.js"
+      ]
+    }
+  }
+}
