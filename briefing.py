@@ -1,6 +1,6 @@
 """
 创业情报每日简报生成器
-数据源: Hacker News, GitHub, RSS/Product Hunt, (可选) Reddit, World Bank
+数据源: Hacker News, GitHub, RSS/Product Hunt, arXiv, (可选) Reddit, World Bank
 """
 
 import json
@@ -273,6 +273,51 @@ def format_reddit(reddit_data):
                 out(f"  > {selftext}")
 
 
+# ========== arXiv 论文追踪 ==========
+
+def fetch_arxiv():
+    """搜索最近 7 天的 arXiv 论文"""
+    import urllib.parse
+    keywords = getattr(config, "ARXIV_KEYWORDS", [])
+    if not keywords:
+        return []
+    query = " OR ".join(f'all:"{kw}"' for kw in keywords)
+    params = {
+        "search_query": query,
+        "start": 0,
+        "max_results": getattr(config, "ARXIV_PAPERS", 8),
+        "sortBy": "submittedDate",
+        "sortOrder": "descending",
+    }
+    url = f"http://export.arxiv.org/api/query?{urllib.parse.urlencode(params)}"
+    try:
+        r = SESSION.get(url, timeout=20)
+        r.raise_for_status()
+        feed = feedparser.parse(r.content)
+        return feed.entries
+    except Exception:
+        return []
+
+
+def format_arxiv(papers):
+    section("📄 arXiv 前沿论文")
+    if not papers:
+        out("  (无结果)")
+        return
+    for p in papers:
+        title = p.get("title", "").replace("\n", " ").strip()
+        link = p.get("link", "")
+        published = p.get("published", "")[:10]
+        summary = p.get("summary", "").replace("\n", " ").strip()[:200]
+        authors = ", ".join(a.get("name", "") for a in p.get("authors", [])[:3])
+        if len(p.get("authors", [])) > 3:
+            authors += " et al."
+        out(f"- [{title}]({link})")
+        out(f"  {published} | {authors}")
+        if summary:
+            out(f"  > {summary}")
+
+
 # ========== World Bank ==========
 
 def fetch_worldbank():
@@ -391,11 +436,12 @@ def main():
     out(f"**{now}**\n")
 
     steps = [
-        ("1/5", "Hacker News", fetch_hn, format_hn),
-        ("2/5", "GitHub", fetch_github, format_github),
-        ("3/5", "RSS / Product Hunt", fetch_rss, format_rss),
-        ("4/5", "Reddit", fetch_reddit, format_reddit),
-        ("5/5", "World Bank", fetch_worldbank, format_worldbank),
+        ("1/6", "Hacker News", fetch_hn, format_hn),
+        ("2/6", "GitHub", fetch_github, format_github),
+        ("3/6", "RSS / Product Hunt", fetch_rss, format_rss),
+        ("4/6", "arXiv", fetch_arxiv, format_arxiv),
+        ("5/6", "Reddit", fetch_reddit, format_reddit),
+        ("6/6", "World Bank", fetch_worldbank, format_worldbank),
     ]
 
     for step, name, fetcher, formatter in steps:

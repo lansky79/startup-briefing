@@ -43,6 +43,17 @@ GITHUB_SEARCH_QUERIES = [
     "stars:>100 created:>2025-01-01 AI agent framework",
 ]
 
+# ========== arXiv 论文追踪 ==========
+# 搜索最近 7 天的论文，关注接近产品化的研究
+ARXIV_KEYWORDS = [
+    "AI agent",
+    "large language model application",
+    "text to video",
+    "SaaS",
+    "code generation",
+]
+ARXIV_PAPERS = 8  # 每次拉取的论文数
+
 # ========== 输出 ==========
 OUTPUT_FILE = "创业情报日报_{datetime}.md"
 LANG = "zh"
