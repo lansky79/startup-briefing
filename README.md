@@ -1,5 +1,12 @@
 # 创业情报简报系统
 
+[![Python](https://img.shields.io/badge/Python-3.10+-blue?logo=python&logoColor=white)](https://python.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Kiro CLI](https://img.shields.io/badge/Kiro_CLI-compatible-purple?logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+PHBhdGggZD0iTTEyIDJMMiA3bDEwIDUgMTAtNS0xMC01ek0yIDE3bDEwIDUgMTAtNS0xMC01LTEwIDV6TTIgMTJsMTAgNSAxMC01LTEwLTUtMTAgNXoiLz48L3N2Zz4=)](https://kiro.dev)
+[![OpenClaw](https://img.shields.io/badge/OpenClaw-skill_ready-orange?logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMTAiLz48L3N2Zz4=)](https://github.com/openclaw/openclaw)
+[![ACP Bridge](https://img.shields.io/badge/ACP_Bridge-integrated-red)](https://github.com/aws-samples/sample-acp-bridge)
+[![Data Sources](https://img.shields.io/badge/Data_Sources-6+-brightgreen)](#数据源)
+
 从多个数据源自动拉取创业相关情报，生成每日简报、分析报告和展望建议。
 
 ## 数据源
